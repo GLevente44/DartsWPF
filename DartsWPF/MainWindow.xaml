@@ -16,6 +16,8 @@
         <StackPanel>
             <Image x:Name="kep" Width="100"/>
             <Label x:Name="nev" Content="Játékos neve" FontSize="20" ></Label>
+            <Button x:Name="ujPlayer" Content="Új játékos" Click="ujJatekos"></Button>
+            <Button Content="Játékos törlése" x:Name="torles" Click="Torles"></Button>
         </StackPanel>
     </Grid>
 </Window>

@@ -13,6 +13,7 @@ namespace DartsWPF
         public int world_ch_won { get; set; }
         public string profile_url { get; set; }
         public string image_url { get; set; }
+
         public Darts(int id, string name, string birth_date, int world_ch_won, string profile_url, string image_url)
         {
             this.id = id;

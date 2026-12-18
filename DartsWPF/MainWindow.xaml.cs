@@ -26,7 +26,7 @@ namespace DartsWPF
             LoadPlayers();
         }
 
-        private async Task LoadPlayers()
+        private async void LoadPlayers()
         {
             try
             {
@@ -45,9 +45,53 @@ namespace DartsWPF
         {
             if (dataGrid.SelectedItem is Darts)
             {
-                Darts d = dataGrid.SelectedItem as Darts;
-                kep.Source = new BitmapImage(new Uri(d.image_url));
-                nev.Content = d.name;
+                try
+                {
+                    Darts d = dataGrid.SelectedItem as Darts;
+                    kep.Source = new BitmapImage(new Uri(d.image_url));
+                    nev.Content = d.name;
+
+                }
+                catch (OperationCanceledException ex)
+                {
+
+                    MessageBox.Show(ex.Message);
+                }
+
+            }
+        }
+
+        private async void ujJatekos(object sender, RoutedEventArgs e)
+        {
+            try 
+            {
+                Darts ujjatekos = new Darts(-1, "Gecse Levente", "2008-01-15", 11, "\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4gwRYGh90AClWFiPkAisa-EtPNcgN2d_itTPvc7WtLmO7Fa-b6nX0ULpcsb3rgn1hvO0BWfCsmmfHserqLh0u_uoeHDgOxsLD0yoh6iEq&s=10\"", "https://i.pinimg.com/736x/04/2f/70/042f70b98d3c4f3c946f184dd2aa376c.jpg");
+                var r = await client.PostAsJsonAsync(url, ujjatekos);
+
+            }
+            catch (OperationCanceledException ex)
+            {
+
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private async void Torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Darts)
+            {
+                try
+                {
+                    Darts d = dataGrid.SelectedItem as Darts;
+                    var r = await client.DeleteAsync(url + $"/{d.id}");
+
+                }
+                catch (OperationCanceledException ex)
+                {
+
+                    MessageBox.Show(ex.Message);
+                }
+
             }
         }
     }
