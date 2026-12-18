@@ -18,6 +18,7 @@
             <Label x:Name="nev" Content="Játékos neve" FontSize="20" ></Label>
             <Button x:Name="ujPlayer" Content="Új játékos" Click="ujJatekos"></Button>
             <Button Content="Játékos törlése" x:Name="torles" Click="Torles"></Button>
+            <Button Content="Játékos módosítás" x:Name="modsoitas" Click="modositas"></Button>
         </StackPanel>
     </Grid>
 </Window>

@@ -65,7 +65,7 @@ namespace DartsWPF
         {
             try 
             {
-                Darts ujjatekos = new Darts(-1, "Gecse Levente", "2008-01-15", 11, "\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4gwRYGh90AClWFiPkAisa-EtPNcgN2d_itTPvc7WtLmO7Fa-b6nX0ULpcsb3rgn1hvO0BWfCsmmfHserqLh0u_uoeHDgOxsLD0yoh6iEq&s=10\"", "https://i.pinimg.com/736x/04/2f/70/042f70b98d3c4f3c946f184dd2aa376c.jpg");
+                Darts ujjatekos = new Darts(-1, "Kancsó Jancsó", "1967-06-07", 67, "\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4gwRYGh90AClWFiPkAisa-EtPNcgN2d_itTPvc7WtLmO7Fa-b6nX0ULpcsb3rgn1hvO0BWfCsmmfHserqLh0u_uoeHDgOxsLD0yoh6iEq&s=10\"", "https://media.tenor.com/3LOQWLr35IEAAAAe/goofy-ahh-goofy-ahh-pictures.png");
                 var r = await client.PostAsJsonAsync(url, ujjatekos);
 
             }
@@ -84,6 +84,25 @@ namespace DartsWPF
                 {
                     Darts d = dataGrid.SelectedItem as Darts;
                     var r = await client.DeleteAsync(url + $"/{d.id}");
+
+                }
+                catch (OperationCanceledException ex)
+                {
+
+                    MessageBox.Show(ex.Message);
+                }
+
+            }
+        }
+
+        private async void modositas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Darts)
+            {
+                try
+                {
+                    Darts d = dataGrid.SelectedItem as Darts;
+                    var r = await client.PutAsJsonAsync(url + $"/{d.id}",d);
 
                 }
                 catch (OperationCanceledException ex)
